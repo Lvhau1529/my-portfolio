@@ -90,7 +90,8 @@ const name = lang === 'vi' ? contact.name : contact.nameAscii;
 
   .hero__name { margin: 22px 0 18px; display: flex; flex-direction: column; font-weight: 800; }
   .hero__family { font-size: clamp(2.2rem, 1.2rem + 4vw, 4.6rem); color: var(--fg-2); font-weight: 600; letter-spacing: -.03em; }
-  .hero__given { font-size: clamp(4.2rem, 1.6rem + 9.4vw, 10.5rem); line-height: .9; letter-spacing: -.05em; margin-left: -.04em; white-space: nowrap; }
+  /* line-height .9 lets the dot under "ậ" hang past the box: pad the bottom so the next line clears it */
+  .hero__given { font-size: clamp(4.2rem, 1.6rem + 9.4vw, 10.5rem); line-height: .9; letter-spacing: -.05em; margin-left: -.04em; white-space: nowrap; padding-bottom: .16em; }
   .hero__dot { color: var(--accent-2); }
   :global(.hero__name .char) { display: inline-block; will-change: transform; }
   /* SplitText masks clip overflow — leave room for Vietnamese marks above (ầ) and below (ậ) */

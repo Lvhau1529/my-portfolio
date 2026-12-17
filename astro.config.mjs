@@ -9,13 +9,15 @@ export default defineConfig({
   site,
   trailingSlash: 'ignore',
   i18n: {
-    defaultLocale: 'vi',
+    defaultLocale: 'en',
     locales: ['vi', 'en'],
     routing: { prefixDefaultLocale: false },
   },
+  // English moved to the root; keep old /en links working
+  redirects: { '/en': '/', '/en/cv': '/cv' },
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'vi', locales: { vi: 'vi-VN', en: 'en-US' } },
+      i18n: { defaultLocale: 'en', locales: { vi: 'vi-VN', en: 'en-US' } },
       filter: (page) => !page.includes('/og') && !page.includes('/latex'),
     }),
   ],

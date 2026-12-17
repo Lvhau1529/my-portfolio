@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import { contact, jobs, skills, role, type Lang } from '../data/profile';
 import { ui, pathFor } from '../data/ui';
 
@@ -65,7 +66,7 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="vi" href={url('vi')} />
     <link rel="alternate" hreflang="en" href={url('en')} />
-    <link rel="alternate" hreflang="x-default" href={url('vi')} />
+    <link rel="alternate" hreflang="x-default" href={url('en')} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -107,5 +108,6 @@ const jsonLd = {
   <body class={bodyClass}>
     <a class="skip" href="#main">{t.skip}</a>
     <slot />
+    <Analytics />
   </body>
 </html>

@@ -2,15 +2,15 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { ui } from '../data/ui';
-const t = ui.vi;
+const t = ui.en;
 ---
-<Base lang="vi" title="404 · Hậu Lê" description={t.notFound} path="404" noindex>
+<Base lang="en" title="404 · Hau Le" description={t.notFound} path="404" noindex>
   <main id="main" class="nf wrap">
     <Logo size={90} />
     <p class="mono nf__code">fatal: 404 — ref not found</p>
     <h1>{t.notFound}</h1>
-    <p class="nf__en">{ui.en.notFound}</p>
-    <div class="nf__cta"><a class="btn btn--solid" href="/">{t.home}</a><a class="btn" href="/en/">{ui.en.home}</a></div>
+    <p class="nf__en" lang="vi">{ui.vi.notFound}</p>
+    <div class="nf__cta"><a class="btn btn--solid" href="/">{t.home}</a><a class="btn" href="/vi/" lang="vi">{ui.vi.home}</a></div>
   </main>
 </Base>
 <style>

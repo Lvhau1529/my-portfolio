@@ -13,7 +13,7 @@ const t = ui[lang];
 const c = t.cv;
 const site = Astro.site!;
 const portfolio = new URL(pathFor(lang), site);
-const portfolioLabel = portfolio.host + (lang === 'en' ? '/en' : '');
+const portfolioLabel = portfolio.host + (lang === 'vi' ? '/vi' : '');
 const showPhoto = lang === 'vi'; // VN recruiters expect a photo; international resumes usually omit it
 const [featured, ...more] = projects;
 ---

@@ -1,6 +1,6 @@
 # Portfolio — Lê Văn Hậu
 
-Astro 7 (SSG, HTML render sẵn cho SEO) + GSAP (ScrollTrigger, SplitText) + Lenis. Song ngữ `/` (vi) và `/en/`, dark / light.
+Astro 7 (SSG, HTML render sẵn cho SEO) + GSAP (ScrollTrigger, SplitText) + Lenis. Song ngữ `/` (en, mặc định) và `/vi/`, dark / light. Có Vercel Web Analytics (`@vercel/analytics`, bật trong Vercel dashboard → Analytics).
 
 ## Chạy
 
@@ -23,8 +23,8 @@ Có thể tải cả thư mục `cv/` lên Overleaf (chọn compiler XeLaTeX).
 
 | Trang              | Nội dung                                    |
 | ------------------ | ------------------------------------------- |
-| `/`, `/en/`        | Portfolio                                   |
-| `/cv/`, `/en/cv/`  | CV một cột chuẩn ATS, in / lưu PDF được     |
+| `/`, `/vi/`        | Portfolio                                   |
+| `/cv/`, `/vi/cv/`  | CV một cột chuẩn ATS, in / lưu PDF được     |
 | `/files/*.pdf`     | CV PDF từ LaTeX, kiểu Harvard có ảnh         |
 
 Ảnh đại diện: `src/assets/hau.jpg` (thay bằng ảnh ≥ 800×800 cho nét hơn) và `public/hau.jpg` (cho JSON-LD).

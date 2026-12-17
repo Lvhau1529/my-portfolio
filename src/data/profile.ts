@@ -1,4 +1,4 @@
-// Single source of truth for the portfolio and the printable CV (/cv, /en/cv).
+// Single source of truth for the portfolio and the printable CV (/cv, /vi/cv).
 // Edit content here; every page reads from this file.
 
 export type Lang = 'vi' | 'en';

@@ -175,5 +175,5 @@ export const ui = {
   },
 } as const;
 
-export const pathFor = (lang: Lang, path = '') => (lang === 'vi' ? `/${path}` : `/en/${path}`);
+export const pathFor = (lang: Lang, path = '') => (lang === 'en' ? `/${path}` : `/vi/${path}`);
 export const cvPdf = (lang: Lang) => (lang === 'vi' ? '/files/Hau-Le-CV-Frontend-VI.pdf' : '/files/Hau-Le-Resume-Frontend-EN.pdf');
