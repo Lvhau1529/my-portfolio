@@ -1,0 +1,8 @@
+node_modules
+dist
+.astro
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/build-*.log
+cv/*.pdf

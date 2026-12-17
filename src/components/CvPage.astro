@@ -1,0 +1,198 @@
+---
+// ATS-friendly, single-column resume. Real text only, standard headings, no tables/columns for content.
+import { Image } from 'astro:assets';
+import photo from '../assets/hau.jpg';
+import Base from '../layouts/Base.astro';
+import Logo from './Logo.astro';
+import { contact, role, headline, summary, jobs, projects, skills, education, languages, interests, type Lang } from '../data/profile';
+import { ui, pathFor, cvPdf } from '../data/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = t.cv;
+const site = Astro.site!;
+const portfolio = new URL(pathFor(lang), site);
+const portfolioLabel = portfolio.host + (lang === 'en' ? '/en' : '');
+const showPhoto = lang === 'vi'; // VN recruiters expect a photo; international resumes usually omit it
+const [featured, ...more] = projects;
+---
+
+<Base lang={lang} title={t.cvTitle} description={t.cvDesc} path="cv/" bodyClass="cvbody">
+  <div class="cvbar">
+    <a href={pathFor(lang)} class="cvbar__back"><Logo size={34} animate={false} /> <span>{t.cvBack}</span></a>
+    <div class="cvbar__act">
+      <a href={pathFor(lang === 'vi' ? 'en' : 'vi', 'cv/')} class="cvbar__btn">{lang === 'vi' ? 'English' : 'Tiếng Việt'}</a>
+      <a href={cvPdf(lang)} download class="cvbar__btn">{t.cvDownload}</a>
+      <button type="button" class="cvbar__btn cvbar__btn--solid" onclick="window.print()">{t.cvPrint}</button>
+    </div>
+  </div>
+
+  <main id="main" class="paper">
+    <header class="cv-head">
+      <div class="cv-head__txt">
+        <h1>{lang === 'vi' ? contact.name : contact.nameAscii}</h1>
+        <p class="cv-role">{role[lang]}</p>
+        <p class="cv-headline">{headline[lang]}</p>
+        <p class="cv-contact">
+          <a href={`tel:${contact.phoneIntl}`}>{contact.phoneDisplay}</a>
+          <span aria-hidden="true">·</span>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <span aria-hidden="true">·</span>
+          <a href={contact.github}>github.com/{contact.githubHandle}</a>
+          <span aria-hidden="true">·</span>
+          <a href={portfolio.href}>{portfolioLabel}</a>
+          <span aria-hidden="true">·</span>
+          <span>{contact.location[lang]}</span>
+        </p>
+      </div>
+      {showPhoto && (
+        <Image class="cv-photo" src={photo} alt={lang === 'vi' ? contact.name : contact.nameAscii} width={238} height={238} quality={92} />
+      )}
+    </header>
+
+    <section>
+      <h2>{c.summary}</h2>
+      <p>{summary[lang]}</p>
+    </section>
+
+    <section>
+      <h2>{c.skills}</h2>
+      <ul class="cv-skills">
+        {skills.map((g) => (
+          <li><strong>{g.title[lang]}:</strong> {g.items.join(', ')}</li>
+        ))}
+        <li><strong>{lang === 'vi' ? 'Ngoại ngữ' : 'Languages'}:</strong> {languages[lang]}</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>{c.experience}</h2>
+      {jobs.map((job) => (
+        <article class="cv-job">
+          <div class="cv-job__head">
+            <h3>{job.company} <span class="cv-sep">—</span> {job.role[lang]}</h3>
+            <span class="cv-date">{job.period[lang]}</span>
+          </div>
+          {(job.projects || job.clients || job.team) && (
+            <p class="cv-meta">
+              {job.projects && <span><strong>{t.projectsLabel}:</strong> {job.projects}</span>}
+              {job.clients && <span><strong>{c.client}:</strong> {job.clients[lang]}</span>}
+              {job.team && <span><strong>{t.team}:</strong> {job.team} {t.people}</span>}
+            </p>
+          )}
+          <ul>
+            {job.points.map((p) => <li>{p[lang]}</li>)}
+            {job.subProjects?.map((sp) => (
+              <li><strong>{sp.name}</strong> ({sp.client}{sp.team ? `, team ${sp.team}` : ''}): {sp.points[0][lang]}</li>
+            ))}
+          </ul>
+          <p class="cv-stack"><strong>{c.stack}:</strong> {job.stack.join(', ')}</p>
+        </article>
+      ))}
+    </section>
+
+    <section>
+      <h2>{c.projects}</h2>
+      <article class="cv-job">
+        <div class="cv-job__head">
+          <h3>{featured.name} <span class="cv-sep">—</span> {featured.kind[lang]}</h3>
+          <span class="cv-date">{featured.year}</span>
+        </div>
+        <p class="cv-desc">{featured.desc[lang]}</p>
+        <ul>{featured.points.map((p) => <li>{p[lang]}</li>)}</ul>
+        <p class="cv-stack"><strong>{c.stack}:</strong> {featured.stack.join(', ')} · <a href={featured.links[0].href}>{featured.links[0].href.replace('https://', '')}</a></p>
+      </article>
+      <ul class="cv-more">
+        {more.map((p) => (
+          <li>
+            <strong>{p.name}</strong> ({p.year}{p.private ? (lang === 'vi' ? ', private' : ', private') : ''}): {p.desc[lang]}
+            {' '}<span class="cv-stack-inline">{p.stack.join(', ')}</span>
+            {p.links[0] && <> · <a href={p.links[0].href}>{p.links[0].href.replace('https://', '')}</a></>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>{c.education}</h2>
+      {education.map((e) => (
+        <div class="cv-job__head cv-edu">
+          <h3>{e.school[lang]} <span class="cv-sep">—</span> <span class="cv-normal">{e.detail[lang]}</span></h3>
+          <span class="cv-date">{e.period}</span>
+        </div>
+      ))}
+    </section>
+
+    <section>
+      <h2>{c.other}</h2>
+      <p>{lang === 'vi' ? 'Sở thích' : 'Interests'}: {interests[lang]}</p>
+    </section>
+  </main>
+</Base>
+
+<style is:global>
+  .cvbody { background: var(--bg-2); }
+  .cvbody::before { display: none; }
+  .cvbar {
+    position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px var(--pad); background: color-mix(in oklab, var(--bg) 85%, transparent); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .cvbar__back { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: .9rem; }
+  .cvbar__act { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cvbar__btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: .85rem; font-weight: 600; }
+  .cvbar__btn:hover { border-color: var(--fg); }
+  .cvbar__btn--solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+  .paper {
+    --ink: #1a1712; --ink-2: #3d382f; --mute: #6b6458; --acc: #17702f; --rule: #d9d1c3;
+    width: min(210mm, calc(100% - 24px)); margin: 32px auto 64px; padding: 16mm 15mm;
+    background: #fffdf9; color: var(--ink); box-shadow: 0 30px 80px -40px rgba(0,0,0,.45);
+    font: 400 10pt/1.5 var(--font-body);
+  }
+  .paper h1 { font: 700 26pt/1 var(--font-display); letter-spacing: -.02em; }
+  .paper h2 {
+    font: 700 11pt/1 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--acc);
+    margin: 16px 0 8px; padding-bottom: 5px; border-bottom: 1.5px solid var(--rule);
+  }
+  .paper h3 { font: 600 10.5pt/1.3 var(--font-body); letter-spacing: 0; }
+  .paper a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
+  .paper ul { padding-left: 16px; list-style: disc; display: grid; gap: 3px; margin: 4px 0 0; }
+  .paper li::marker { color: var(--acc); }
+  .cv-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+  .cv-role { font: 600 13pt/1.2 var(--font-body); color: var(--acc); margin-top: 6px; }
+  .cv-headline { color: var(--ink-2); margin-top: 2px; }
+  .cv-contact { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 9pt; color: var(--ink-2); }
+  .cv-contact span[aria-hidden] { color: var(--mute); }
+  .cv-photo { width: 30mm; height: 30mm; border-radius: 50%; object-fit: cover; flex: none; }
+  .cv-skills { list-style: none !important; padding-left: 0 !important; }
+  .cv-job { margin-top: 10px; break-inside: avoid-page; }
+  .cv-job + .cv-job { padding-top: 8px; border-top: 1px dashed var(--rule); }
+  .cv-job__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .cv-date { font-size: 9pt; color: var(--mute); white-space: nowrap; font-weight: 500; }
+  .cv-sep { color: var(--mute); font-weight: 400; }
+  .cv-normal { font-weight: 400; }
+  .cv-meta { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 9pt; color: var(--ink-2); margin-top: 2px; }
+  .cv-desc { margin-top: 2px; color: var(--ink-2); }
+  .cv-stack { font-size: 9pt; color: var(--ink-2); margin-top: 4px; }
+  .cv-stack-inline { color: var(--mute); font-size: 9pt; }
+  .cv-more { margin-top: 8px !important; }
+  .cv-edu { margin-top: 4px; }
+
+  @media screen and (max-width: 640px) {
+    .paper { padding: 26px 18px; margin-top: 12px; }
+    .cv-head { flex-direction: column-reverse; }
+    .cv-photo { width: 84px; height: 84px; }
+    .cv-job__head { flex-direction: column; gap: 0; }
+    .cvbar__back span { display: none; }
+  }
+  @page { size: A4; margin: 11mm 12mm; }
+  @media print {
+    .cvbody { background: #fff; }
+    .cvbar, .skip { display: none !important; }
+    .paper { width: auto; margin: 0; padding: 0; box-shadow: none; font-size: 9.6pt; }
+    .paper a { text-decoration: none; }
+    .paper h2 { break-after: avoid; }
+  }
+</style>

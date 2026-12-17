@@ -1,0 +1,141 @@
+---
+import Logo from './Logo.astro';
+import type { Lang } from '../data/profile';
+import { ui, pathFor } from '../data/ui';
+
+interface Props { lang: Lang; path?: string }
+const { lang, path = '' } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'vi' ? 'en' : 'vi';
+const home = pathFor(lang);
+const links = [
+  ['work', t.nav.work],
+  ['process', t.nav.process],
+  ['projects', t.nav.projects],
+  ['skills', t.nav.skills],
+  ['contact', t.nav.contact],
+] as const;
+---
+
+<header class="hdr" data-hdr>
+  <div class="hdr__in">
+    <a href={home} class="hdr__logo" aria-label={lang === 'vi' ? 'Hậu Lê, về trang chủ' : 'Hau Le, home'}>
+      <Logo size={50} />
+    </a>
+
+    <nav class="hdr__nav" aria-label={lang === 'vi' ? 'Điều hướng chính' : 'Main'}>
+      <ul>
+        {links.map(([id, label]) => (
+          <li><a href={`${home}#${id}`} data-nav={id}><span>{label}</span><span aria-hidden="true">{label}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hdr__tools">
+      <button class="hdr__k" type="button" data-pal-open aria-label={t.palOpen} title={t.palOpen}>
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="2"/></svg>
+        <kbd class="mono" data-kbd>Ctrl K</kbd>
+      </button>
+      <a class="hdr__lang" href={pathFor(other, path)} hreflang={other} lang={other} aria-label={t.langSwitch}>
+        <span class:list={{ on: lang === 'vi' }}>VI</span>
+        <span class="hdr__slash">/</span>
+        <span class:list={{ on: lang === 'en' }}>EN</span>
+      </a>
+      <button class="hdr__theme" type="button" data-theme-toggle aria-label={t.themeToggle} title={t.themeToggle}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <mask id="moon-mask">
+            <rect width="24" height="24" fill="#fff" />
+            <circle class="moon-cut" cx="24" cy="4" r="7" fill="#000" />
+          </mask>
+          <circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-mask)" />
+          <g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5" />
+          </g>
+        </svg>
+      </button>
+      <button class="hdr__menu" type="button" data-menu-btn aria-expanded="false" aria-controls="mnav">
+        <span class="sr-only">Menu</span><i></i><i></i>
+      </button>
+    </div>
+  </div>
+  <div class="hdr__progress" data-progress aria-hidden="true"></div>
+</header>
+<nav class="mnav" id="mnav" data-menu aria-label="Menu" hidden>
+    <ul>
+      {links.map(([id, label], i) => (
+        <li><a href={`${home}#${id}`}><small class="mono">0{i + 1}</small>{label}</a></li>
+      ))}
+    </ul>
+</nav>
+
+<style>
+  .hdr {
+    position: fixed; inset: 0 0 auto; z-index: 50;
+    transition: transform .5s var(--ease), background-color .3s;
+  }
+  .hdr.is-hidden { transform: translateY(-110%); }
+  .hdr.is-scrolled { background: color-mix(in oklab, var(--bg) 82%, transparent); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px); }
+  .hdr__in {
+    max-width: var(--max); margin-inline: auto; padding: 16px var(--pad);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .hdr__logo { padding: 6px 0; }
+  .hdr__nav ul { display: flex; gap: 4px; }
+  .hdr__nav a {
+    position: relative; display: block; overflow: hidden; height: 1.6em; padding: 0 12px;
+    font-size: .9rem; font-weight: 500; line-height: 1.6;
+  }
+  .hdr__nav a span { display: block; transition: transform .45s var(--ease); }
+  .hdr__nav a span + span { color: var(--accent-ink); }
+  .hdr__nav a:hover span, .hdr__nav a:focus-visible span, .hdr__nav a.is-active span { transform: translateY(-100%); }
+
+  .hdr__tools { display: flex; align-items: center; gap: 8px; }
+  .hdr__k { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); transition: border-color .3s, color .3s; }
+  .hdr__k:hover { border-color: var(--fg); color: var(--fg); }
+  .hdr__k kbd { font-size: .72rem; }
+  @media (max-width: 520px) { .hdr__k kbd { display: none; } .hdr__k { width: 42px; justify-content: center; padding: 0; } }
+  .hdr__lang {
+    font-family: var(--font-mono); font-size: .8rem; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+    display: inline-flex; gap: 4px; transition: border-color .3s;
+  }
+  .hdr__lang span { color: var(--muted); transition: color .3s; }
+  .hdr__lang span.on { color: var(--fg); font-weight: 700; }
+  .hdr__lang:hover { border-color: var(--fg); }
+  .hdr__slash { opacity: .5; }
+
+  .hdr__theme { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; transition: border-color .3s, transform .4s var(--ease); }
+  .hdr__theme:hover { border-color: var(--fg); transform: rotate(-18deg); }
+  .moon-cut { transition: cx .5s var(--ease), cy .5s var(--ease); }
+  .sun-core { transition: r .5s var(--ease); transform-origin: center; }
+  .sun-rays { transition: opacity .35s, transform .5s var(--ease); transform-origin: center; }
+  :global([data-theme='dark']) .moon-cut { cx: 17; cy: 7; }
+  :global([data-theme='dark']) .sun-core { r: 8px; }
+  :global([data-theme='dark']) .sun-rays { opacity: 0; transform: rotate(45deg) scale(.6); }
+
+  .hdr__progress {
+    position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+    background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+  }
+
+  .hdr__menu { display: none; width: 42px; height: 42px; border-radius: 50%; background: var(--fg); position: relative; }
+  .hdr__menu i { position: absolute; left: 13px; right: 13px; height: 2px; background: var(--bg); transition: transform .4s var(--ease); }
+  .hdr__menu i:first-of-type { top: 17px; } .hdr__menu i:last-of-type { top: 23px; }
+  .hdr__menu[aria-expanded='true'] i:first-of-type { transform: translateY(3px) rotate(45deg); }
+  .hdr__menu[aria-expanded='true'] i:last-of-type { transform: translateY(-3px) rotate(-45deg); }
+
+  .mnav {
+    position: fixed; inset: 0; z-index: 49; background: var(--bg); padding: 110px var(--pad) 40px;
+    display: flex; align-items: flex-end;
+    clip-path: circle(0 at calc(100% - var(--pad) - 21px) 37px); transition: clip-path .7s var(--ease);
+  }
+  .mnav.is-open { clip-path: circle(150% at calc(100% - var(--pad) - 21px) 37px); }
+  .mnav ul { width: 100%; }
+  .mnav li { border-top: 1px solid var(--line); }
+  .mnav a { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; font: 700 clamp(2rem, 9vw, 3rem)/1.1 var(--font-display); letter-spacing: -.02em; }
+  .mnav small { color: var(--accent-ink); font-size: .8rem; font-weight: 400; }
+
+  @media (max-width: 860px) {
+    .hdr__nav { display: none; }
+    .hdr__menu { display: block; }
+  }
+</style>

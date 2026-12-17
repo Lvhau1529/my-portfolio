@@ -1,0 +1,82 @@
+---
+import { workflow, type Lang } from '../data/profile';
+import { ui } from '../data/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section class="section pipe" id="process" aria-labelledby="process-title" data-pipe>
+  <div class="wrap pipe__inner">
+    <div class="pipe__intro">
+      <p class="kicker" data-reveal>{t.processKicker}</p>
+      <h2 class="section__title" id="process-title" data-reveal>{t.processTitle}</h2>
+      <p class="pipe__note" data-reveal>{t.processNote}</p>
+    </div>
+
+    <div class="pipe__board">
+      <div class="pipe__track" aria-hidden="true">
+        <div class="pipe__line"><div class="pipe__fill" data-pipe-fill></div></div>
+        <div class="pipe__packet mono" data-packet><span>TASK</span><b data-packet-step>01/06</b></div>
+      </div>
+      <ol class="pipe__stations">
+        {workflow.map((w, i) => (
+          <li class="pipe__st" data-station>
+            <span class="pipe__dot" aria-hidden="true"></span>
+            <span class="pipe__n mono">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{w.title[lang]}</h3>
+            <p>{w.desc[lang]}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pipe { background: var(--fg); color: var(--bg); --line-c: color-mix(in oklab, var(--bg) 18%, transparent); }
+  .pipe .kicker { color: var(--accent); }
+  @media (min-width: 901px) { .pipe { min-height: 100svh; display: flex; align-items: center; padding-block: 80px; } }
+  .pipe__inner { display: flex; flex-direction: column; gap: clamp(48px, 7vw, 88px); }
+  .pipe__intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px 64px; align-items: end; }
+  .pipe__intro .kicker { grid-column: 1 / -1; }
+  .pipe__intro .section__title { margin: 0; max-width: 16ch; }
+  .pipe__note { color: color-mix(in oklab, var(--bg) 70%, var(--fg)); max-width: 40ch; }
+
+  .pipe__board { position: relative; }
+  .pipe__track { position: absolute; left: 0; right: 0; top: 0; height: 40px; }
+  .pipe__line { position: absolute; left: 8px; right: calc((100% - 80px) / 6 - 8px); top: 19px; height: 2px; background: var(--line-c); }
+  .pipe__fill { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(var(--pf, 1)); }
+  :global(.js) .pipe__fill { --pf: 0; }
+  .pipe__packet {
+    --x: 0;
+    position: absolute; top: -30px; left: calc(8px + var(--x) * (100% - (100% - 80px) / 6)); transform: translateX(calc(-1 * var(--x) * 100% - 8px * (1 - var(--x))));
+    display: none; gap: 6px; align-items: center; padding: 6px 10px; border-radius: 8px; z-index: 2;
+    background: var(--accent); color: var(--on-accent); font-size: .7rem; white-space: nowrap;
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 25%, transparent), 0 0 40px color-mix(in oklab, var(--accent) 60%, transparent);
+  }
+  :global(.js) .pipe__packet { display: inline-flex; }
+
+  .pipe__stations { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; padding-top: 0; list-style: none; margin: 0; }
+  .pipe__st { position: relative; padding-top: 64px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+  .pipe__dot { position: absolute; top: 12px; left: 0; width: 16px; height: 16px; border-radius: 4px; transform: rotate(45deg); background: var(--fg); border: 2px solid var(--line-c); transition: background-color .4s, border-color .4s; }
+  .pipe__st.is-on .pipe__dot { background: var(--accent); border-color: var(--accent); }
+  .pipe__n { color: color-mix(in oklab, var(--bg) 45%, var(--fg)); transition: color .4s; }
+  .pipe__st h3 { font-size: clamp(1.1rem, .9rem + .6vw, 1.45rem); letter-spacing: -.015em; transition: color .4s; }
+  .pipe__st p { font-size: .88rem; color: color-mix(in oklab, var(--bg) 62%, var(--fg)); transition: color .4s; }
+  :global(.js) .pipe__st:not(.is-on) h3 { color: color-mix(in oklab, var(--bg) 45%, var(--fg)); }
+  .pipe__st.is-on .pipe__n { color: var(--accent); }
+  .pipe__st.is-on p { color: color-mix(in oklab, var(--bg) 85%, var(--fg)); }
+
+  @media (max-width: 900px) {
+    .pipe__intro { grid-template-columns: 1fr; }
+    .pipe__track { left: 0; right: auto; top: 0; bottom: 0; width: 40px; height: auto; }
+    .pipe__line { left: 19px; right: auto; top: 20px; bottom: 20px; width: 2px; height: auto; }
+    .pipe__fill { transform-origin: top; transform: scaleY(var(--pf, 1)); }
+    .pipe__packet { display: none !important; }
+    .pipe__stations { grid-template-columns: 1fr; gap: 28px; padding-left: 56px; }
+    .pipe__st { padding-top: 0; }
+    .pipe__dot { left: -45px; top: 6px; }
+  }
+</style>

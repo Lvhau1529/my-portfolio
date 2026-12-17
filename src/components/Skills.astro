@@ -1,0 +1,86 @@
+---
+import { skills, usedIn, languages, type Lang } from '../data/profile';
+import { ui } from '../data/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section class="section sk" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <p class="kicker" data-reveal>{t.skillsKicker}</p>
+    <h2 class="section__title sk__title" id="skills-title" data-reveal>
+      <span class="sk__t-hover">{t.skillsTitle}</span><span class="sk__t-touch">{t.skillsTitleTouch}</span>
+    </h2>
+
+    <div class="sk__grid">
+      <div class="sk__groups" data-skills>
+        {skills.map((g, gi) => (
+          <div class="sk__group" data-reveal>
+            <h3 class="sk__gt"><span class="mono">0{gi + 1}</span>{g.title[lang]}</h3>
+            <ul class="sk__chips">
+              {g.items.map((s) => (
+                <li>
+                  <button
+                    type="button"
+                    class="chip"
+                    data-skill={s}
+                    data-filter={s}
+                    data-used={JSON.stringify(usedIn[s] ?? [])}
+                    aria-describedby="sk-panel"
+                  >{s}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p class="sk__lang" data-reveal>{languages[lang]}</p>
+      </div>
+
+      <aside class="sk__panel" id="sk-panel" aria-live="polite" data-skill-panel>
+        <p class="mono sk__panel-k">{t.usedIn}</p>
+        <p class="sk__panel-name" data-skill-name>{t.usedInEmpty}</p>
+        <ul class="sk__panel-list" data-skill-list></ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sk__title { max-width: 22ch; }
+  .sk__t-touch { display: none; }
+  @media (hover: none) { .sk__t-hover { display: none; } .sk__t-touch { display: inline; } }
+
+  .sk__grid { display: grid; grid-template-columns: 1fr 340px; gap: clamp(24px, 5vw, 72px); margin-top: clamp(40px, 6vw, 72px); align-items: start; }
+  .sk__group { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .sk__gt { font-size: 1.15rem; display: flex; gap: 10px; align-items: baseline; letter-spacing: -.01em; }
+  .sk__gt span { color: var(--accent-ink); font-size: .72rem; }
+  .sk__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: .9rem; font-weight: 500;
+    transition: background-color .25s, color .25s, border-color .25s, transform .35s var(--ease);
+  }
+  .chip:hover, .chip:focus-visible, .chip.is-peek { background: var(--fg); color: var(--bg); border-color: var(--fg); transform: translateY(-2px); }
+  .chip[data-used='[]'] { border-style: dashed; }
+  .chip.is-on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .sk__lang { padding-top: 22px; border-top: 1px solid var(--line); color: var(--fg-2); }
+
+  .sk__panel {
+    position: sticky; top: 110px; padding: 26px; border-radius: var(--radius); background: var(--fg); color: var(--bg); min-height: 260px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .sk__panel-k { color: var(--accent); }
+  .sk__panel-name { font: 700 clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem)/1.05 var(--font-display); letter-spacing: -.03em; word-break: break-word; }
+  .sk__panel-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .sk__panel-list li { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+  .sk__panel-list li::before { content: ''; width: 18px; height: 1.5px; background: var(--accent); }
+
+  @media (max-width: 900px) {
+    .sk__grid { grid-template-columns: 1fr; }
+    .sk__group { grid-template-columns: 1fr; }
+    .sk__panel { position: sticky; bottom: 12px; top: auto; min-height: 0; padding: 16px 18px; order: 2; }
+    .sk__panel-name { font-size: 1.4rem; }
+    .sk__panel-list { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; margin-top: 0; font-size: .85rem; }
+  }
+</style>

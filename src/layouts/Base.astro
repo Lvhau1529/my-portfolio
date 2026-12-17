@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import { contact, jobs, skills, role, type Lang } from '../data/profile';
+import { ui, pathFor } from '../data/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** path without the language prefix, e.g. '' or 'cv/' */
+  path?: string;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+
+const { lang, title, description, path = '', noindex = false, bodyClass = '' } = Astro.props;
+const t = ui[lang];
+const site = Astro.site!;
+const url = (l: Lang) => new URL(pathFor(l, path), site).href;
+const canonical = url(lang);
+const ogImage = new URL(lang === 'vi' ? '/og-vi.png' : '/og-en.png', site).href;
+
+const current = jobs.find((j) => j.current);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site.href}#person`,
+      name: lang === 'vi' ? contact.name : contact.nameAscii,
+      alternateName: [contact.fullName, contact.nameAscii, 'Le Van Hau'],
+      jobTitle: role[lang],
+      email: `mailto:${contact.email}`,
+      telephone: contact.phoneIntl,
+      url: url(lang),
+      image: new URL('/hau.jpg', site).href,
+      address: { '@type': 'PostalAddress', addressLocality: 'Hà Nội', addressCountry: 'VN' },
+      worksFor: current ? { '@type': 'Organization', name: current.company } : undefined,
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Học viện Nông nghiệp Việt Nam' },
+      knowsAbout: skills.flatMap((g) => g.items).slice(0, 30),
+      knowsLanguage: ['vi', 'en'],
+      sameAs: [contact.github, contact.facebook],
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonical}#page`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: t.htmlLang,
+      mainEntity: { '@id': `${site.href}#person` },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={t.htmlLang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={lang === 'vi' ? contact.name : contact.nameAscii} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="vi" href={url('vi')} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="x-default" href={url('vi')} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f0f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d120e" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:locale:alternate" content={lang === 'vi' ? 'en_US' : 'vi_VN'} />
+    <meta property="profile:first_name" content={lang === 'vi' ? 'Hậu' : 'Hau'} />
+    <meta property="profile:last_name" content={lang === 'vi' ? 'Lê' : 'Le'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- theme before first paint: saved choice → OS preference -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        var s = null;
+        try { s = localStorage.getItem('theme'); } catch (e) {}
+        var dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        d.dataset.theme = dark ? 'dark' : 'light';
+        d.classList.add('js');
+        // failsafe: if the main script never runs, show everything
+        setTimeout(function () { if (!window.__ready) d.classList.remove('js'); }, 3500);
+      })();
+    </script>
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">{t.skip}</a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,140 @@
+---
+import { projects, type Lang } from '../data/profile';
+import { ui } from '../data/ui';
+import { withTerms } from '../lib/terms';
+import { skills } from '../data/profile';
+const skillSet = new Set(skills.flatMap((g) => g.items));
+const stackTag = (s: string) => skillSet.has(s) || skillSet.has(s.replace(/ \d+$/, ''));
+const filterName = (s: string) => (skillSet.has(s) ? s : s.replace(/ \d+$/, ''));
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const [featured, ...others] = projects;
+const ext = { target: '_blank', rel: 'noopener' };
+const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+const live = featured.links.filter((l) => !l.href.includes('github.com'));
+const code = featured.links.filter((l) => l.href.includes('github.com'));
+const fSeen = new Set<string>();
+---
+
+<section class="section prj" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <p class="kicker" data-reveal>{t.projKicker} <span class="px prj__bonus">BONUS STAGES</span></p>
+    <h2 class="section__title" id="projects-title" data-reveal>{t.projTitle}</h2>
+
+    <article class="card card--feat" data-spot data-reveal data-fbox data-techs={featured.stack.map(filterName).join('|')}>
+      <div class="card__body">
+        <div class="card__top mono"><span>01</span><span>{featured.kind[lang]} · {featured.year}</span></div>
+        <h3 class="card__name">{featured.name}</h3>
+        <p class="card__desc" set:html={withTerms(featured.desc[lang], lang, fSeen)} />
+        <ul class="card__points">
+          {featured.points.map((p) => <li data-ftext set:html={withTerms(p[lang], lang, fSeen)} />)}
+        </ul>
+        <ul class="card__stack">{featured.stack.map((s) => <li>{stackTag(s) ? <button type="button" class="tag tag--btn" data-filter={filterName(s)}>{s}</button> : <span class="tag">{s}</span>}</li>)}</ul>
+        <div class="card__links">
+          {live.map((l) => <a class="lnk" href={l.href} {...ext}>{l.label}<Fragment set:html={arrow} /></a>)}
+          <span class="card__sep" aria-hidden="true"></span>
+          {code.map((l) => <a class="lnk lnk--code mono" href={l.href} {...ext}>{`github/${l.label}`}<Fragment set:html={arrow} /></a>)}
+        </div>
+      </div>
+
+      <figure class="arch" aria-label={lang === 'vi' ? 'Kiến trúc Phonics Arcade: 4 ứng dụng dùng chung hợp đồng zod' : 'Phonics Arcade architecture: four apps sharing zod contracts'}>
+        <svg class="arch__wires" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M200 200 L80 80" /><path d="M200 200 L320 80" /><path d="M200 200 L80 320" /><path d="M200 200 L320 320" />
+        </svg>
+        <div class="arch__node arch__n1"><b>game</b><span class="mono">React · Phaser · PWA</span></div>
+        <div class="arch__node arch__n2"><b>api</b><span class="mono">NestJS · Prisma · PG</span></div>
+        <div class="arch__node arch__n3"><b>admin</b><span class="mono">React · AntD</span></div>
+        <div class="arch__node arch__n4"><b>landing</b><span class="mono">Astro · 0 KB JS</span></div>
+        <div class="arch__core mono"><span>@phonics/</span>contracts<small>zod</small></div>
+      </figure>
+    </article>
+
+    <div class="prj__grid">
+      {others.map((p, i) => (
+        <article class="card" data-spot data-reveal data-fbox data-techs={p.stack.map(filterName).join('|')}>
+          <div class="card__top mono"><span>{String(i + 2).padStart(2, '0')}</span><span>{p.year}</span></div>
+          <h3 class="card__name">{p.name}</h3>
+          <p class="card__kind mono">{p.private ? t.private : p.kind[lang]}</p>
+          <p class="card__desc" data-ftext set:html={withTerms(p.desc[lang], lang)} />
+          {p.points.length > 0 && <ul class="card__points">{p.points.map((pt) => <li data-ftext set:html={withTerms(pt[lang], lang)} />)}</ul>}
+          <ul class="card__stack">{p.stack.map((s) => <li>{stackTag(s) ? <button type="button" class="tag tag--btn" data-filter={filterName(s)}>{s}</button> : <span class="tag">{s}</span>}</li>)}</ul>
+          {p.links.length > 0 && (
+            <div class="card__links">
+              {p.links.map((l) => <a class="lnk" href={l.href} {...ext}>{l.label}<Fragment set:html={arrow} /></a>)}
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .prj__bonus { margin-left: 8px; padding: 2px 8px; background: var(--fg); color: var(--bg); letter-spacing: .06em; }
+  .prj .section__title { margin-bottom: clamp(40px, 6vw, 72px); }
+  .card {
+    --mx: 50%; --my: 50%;
+    position: relative; padding: clamp(22px, 3vw, 36px); border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line); overflow: hidden; isolation: isolate;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .card::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(520px circle at var(--mx) var(--my), var(--accent-soft), transparent 55%);
+  }
+  .card:hover::before { opacity: 1; }
+  .card__top { display: flex; justify-content: space-between; color: var(--muted); }
+  .card__top span:first-child { color: var(--accent-ink); }
+  .card__name { font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3.2rem); }
+  .card__kind { color: var(--accent-ink); margin-top: -6px; }
+  .card__desc { color: var(--fg-2); max-width: 62ch; }
+  .card__points { display: grid; gap: 8px; font-size: .92rem; color: var(--fg-2); }
+  .card__points li { padding-left: 18px; position: relative; }
+  .card__points li::before { content: ''; position: absolute; left: 0; top: .62em; width: 8px; height: 2px; background: var(--accent); }
+  .card__stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .card__links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding-top: 6px; }
+  .card__sep { width: 1px; height: 18px; background: var(--line); }
+  .lnk { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; position: relative; padding: 2px 0; }
+  .lnk::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(.0); transform-origin: right; transition: transform .45s var(--ease); }
+  .lnk:hover::after, .lnk:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+  .lnk :global(svg) { width: 13px; height: 13px; transition: transform .35s var(--ease); }
+  .lnk:hover :global(svg) { transform: translate(2px, -2px); }
+  .lnk--code { font-weight: 500; font-size: .78rem; color: var(--muted); }
+  .lnk--code:hover { color: var(--fg); }
+
+  .card--feat { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .card__body { display: flex; flex-direction: column; gap: 14px; }
+
+  /* mini architecture diagram */
+  .arch { position: relative; margin: 0; aspect-ratio: 1; max-width: 420px; width: 100%; justify-self: center; }
+  .arch__wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .arch__wires path { stroke: var(--line); stroke-width: 2; stroke-dasharray: 6 6; fill: none; vector-effect: non-scaling-stroke; animation: flow 1.2s linear infinite; }
+  .card:hover .arch__wires path { stroke: var(--accent); }
+  @keyframes flow { to { stroke-dashoffset: -24; } }
+  .arch__node {
+    position: absolute; width: 42%; padding: 12px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 2px; transition: transform .5s var(--ease), border-color .3s;
+  }
+  .arch__node b { font: 700 1.1rem var(--font-display); }
+  .arch__node span { font-size: .64rem; color: var(--muted); }
+  .arch__n1 { left: 0; top: 4%; } .arch__n2 { right: 0; top: 4%; } .arch__n3 { left: 0; bottom: 4%; } .arch__n4 { right: 0; bottom: 4%; }
+  .card:hover .arch__n1 { transform: translate(-4px, -4px); } .card:hover .arch__n2 { transform: translate(4px, -4px); }
+  .card:hover .arch__n3 { transform: translate(-4px, 4px); } .card:hover .arch__n4 { transform: translate(4px, 4px); }
+  .arch__core {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 36%; aspect-ratio: 1; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: var(--accent); color: var(--on-accent); font-size: .78rem; font-weight: 700; line-height: 1.25;
+    box-shadow: 0 0 0 10px var(--accent-soft);
+  }
+  .arch__core span { font-weight: 400; opacity: .85; font-size: .68rem; }
+  .arch__core small { margin-top: 4px; font-weight: 400; opacity: .8; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 0 8px; }
+
+  .prj__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+
+  @media (max-width: 1000px) {
+    .card--feat { grid-template-columns: 1fr; }
+    .prj__grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+// Index of the LaTeX resume sources, with copy buttons and Overleaf instructions.
+import Base from '../../../layouts/Base.astro';
+import { ui } from '../../../data/ui';
+import { standaloneTex } from '../../../lib/latex';
+
+const t = ui.vi;
+const sources = (['cv-vi.tex', 'cv-en.tex'] as const).map((f) => ({ f, code: standaloneTex(f) }));
+---
+<Base lang="vi" title="CV LaTeX · Hậu Lê" description="Mã nguồn LaTeX của CV Hậu Lê" path="cv/latex/" noindex bodyClass="cvbody">
+  <main id="main" class="tx wrap">
+    <a href="/cv/" class="tx__back">{t.cvBack.replace('portfolio', 'CV')}</a>
+    <h1>CV LaTeX</h1>
+    <p class="tx__lead">
+      Mã nguồn hiện tại của CV. Mỗi file <code>.tex</code> đã gộp sẵn phần kiểu dáng nên chỉ cần một file là biên dịch được.
+      Trình biên dịch phải là <b>XeLaTeX</b> (Overleaf: Menu → Settings → Compiler → XeLaTeX; pdfLaTeX sẽ báo lỗi).
+      Muốn có ảnh thì tải thêm <code>photo.jpg</code> vào cùng thư mục; thiếu ảnh thì CV tự bỏ phần ảnh.
+    </p>
+    <ul class="tx__files">
+      <li><a href="/cv/latex/cv-vi.tex" download>cv-vi.tex</a><span>CV tiếng Việt</span></li>
+      <li><a href="/cv/latex/cv-en.tex" download>cv-en.tex</a><span>Resume tiếng Anh</span></li>
+      <li><a href="/cv/latex/harvardcv.cls" download>harvardcv.cls</a><span>Kiểu dáng (không bắt buộc, đã gộp trong .tex)</span></li>
+      <li><a href="/cv/latex/photo.jpg" download>photo.jpg</a><span>Ảnh đại diện</span></li>
+    </ul>
+    {sources.map(({ f, code }) => (
+      <section class="tx__src">
+        <div class="tx__head">
+          <h2 class="mono">{f}</h2>
+          <span>
+            <a class="mono" href={`/cv/latex/${f}`}>raw</a>
+            <button type="button" class="mono" data-copy-src={f}>Sao chép</button>
+          </span>
+        </div>
+        <pre><code id={`src-${f}`}>{code}</code></pre>
+      </section>
+    ))}
+  </main>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-src]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const code = document.getElementById(`src-${b.dataset.copySrc}`)?.textContent ?? '';
+        await navigator.clipboard.writeText(code);
+        b.textContent = 'Đã chép!';
+        setTimeout(() => { b.textContent = 'Sao chép'; }, 1500);
+      });
+    });
+  </script>
+</Base>
+<style>
+  .tx { padding-block: 48px 80px; max-width: 980px; }
+  .tx__back { font-weight: 600; font-size: .9rem; }
+  .tx h1 { font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); margin: 18px 0 12px; }
+  .tx__lead { color: var(--fg-2); max-width: 70ch; }
+  .tx__lead code, .tx__lead b { font-family: var(--font-mono); font-size: .9em; }
+  .tx__files { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 24px 0 36px; }
+  .tx__files li { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .tx__files a { font-family: var(--font-mono); font-weight: 600; color: var(--accent-ink); }
+  .tx__files span { color: var(--muted); font-size: .85rem; }
+  .tx__src { margin-top: 28px; }
+  .tx__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .tx__head h2 { font-size: 1rem; }
+  .tx__head span { display: flex; gap: 8px; }
+  .tx__head a, .tx__head button { font-size: .8rem; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; }
+  .tx__head a:hover, .tx__head button:hover { border-color: var(--fg); }
+  .tx pre { margin: 0; max-height: 460px; overflow: auto; padding: 16px 18px; border-radius: 12px; background: var(--fg); color: var(--bg); font: .78rem/1.55 var(--font-mono); white-space: pre; }
+</style>

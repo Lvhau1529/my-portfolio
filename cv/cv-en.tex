@@ -1,0 +1,84 @@
+% Hau Le — Frontend Developer resume (English). Build: xelatex cv-en.tex
+% Lines marked "% TODO" are where a real number would make the bullet much stronger.
+\documentclass{harvardcv}
+
+\begin{document}
+
+\cvheader{photo.jpg}{Hau Le}{Frontend Developer \sep Vue 3 · React · TypeScript \sep moving into full-stack}
+{Hanoi, Vietnam \sep +84 355 806 053 \sep \href{mailto:lvhau1529@gmail.com}{lvhau1529@gmail.com}}
+{\href{https://github.com/Lvhau1529}{github.com/Lvhau1529} \sep \href{https://hau-le.vercel.app/en/}{hau-le.vercel.app}}
+
+\section{Summary}
+Frontend developer with 5+ years of experience building web, desktop and mobile products in Vue~3, React and TypeScript, most recently for health programmes run with WHO and Gavi. I am strongest at structuring large frontends into modules, building offline-first desktop apps (Electron, Tauri) and carrying out migrations such as Micro Frontends and Webpack~$\rightarrow$~Vite. I also ship backend work (NestJS, Laravel, PostgreSQL, Docker) and cover my own code with Vitest and Playwright.
+
+\section{Experience}
+
+\entry{GaneshAID}{Hanoi, Vietnam}{Frontend Developer}{Oct 2024 -- Present}
+\context{GaSuite, C2P and LMS: health-tech products for Gavi, WHO and national Ministries of Health. Team of 6.}
+\begin{itemize}
+  \item Split the GaSuite, C2P and LMS frontends into independent feature modules (React, Vue~3, Quasar, Vite), so each new feature lives in its own module and can be changed without touching the rest.
+  \item Built the social and m-learning core (newsfeed, chat, user profiles) end to end against the REST API, and wrote CRUD endpoints in PHP myself to unblock features.
+  \item Delivered offline-first desktop apps with React + Electron and Vue~3 + Tauri~2 (Rust): local database, files on disk, self-update and typed Rust-to-TypeScript IPC, tuned to stay responsive on low-spec machines. % TODO: số máy / số người dùng / thời gian khởi động
+  \item Implemented the user-profile module of the Flutter mobile app so it matches the web and desktop behaviour.
+  \item Run every ticket through a gated workflow: acceptance criteria, code, typecheck + lint + Vitest, independent review, then Playwright E2E on the built app, with AI agents (Claude Code) assisting each step.
+\end{itemize}
+
+\entry{Alphaway}{Hanoi, Vietnam}{Frontend Developer}{Jun 2023 -- Sep 2024}
+\context{BPM (business process management) platform for MIC, Military Insurance Corporation. Team of 14.}
+\begin{itemize}
+  \item Built Vue~3 and React micro-apps that run side by side in the platform's Micro Frontend shell.
+  \item Helped migrate the platform to Micro Frontends and move the build from Webpack to Vite, noticeably shortening local start-up and build times. % TODO: ví dụ "build 3 phút -> 40 giây"
+  \item Refactored the shared component library used across micro-apps and delivered new approval-workflow features.
+\end{itemize}
+
+\entry{AgileTech}{Hanoi, Vietnam}{Frontend Developer}{Oct 2021 -- May 2023}
+\context{Outsourcing company. 6 client projects in healthcare, telecom, e-commerce and recruitment.}
+\begin{itemize}
+  \item \textbf{Vinmec, EMR e-forms} (team of 12): rebuilt the hospital's electronic medical forms in Vue~2 and created a shared base-component library that standardised the UI and stopped the same bugs recurring across forms; drafted several business flows in Figma.
+  \item \textbf{MobiFone, ECM} (team of 8): customised a Nextcloud-based document-management system (Vue~2, PHP); bug fixing, maintenance and deployment support.
+  \item \textbf{TreeDots, Advocate}: Sendbird chat, ordering and group-buy flows. \textbf{Beehexa, Hexasync}: authentication flow and Zalo OA integration.
+  \item \textbf{Job for Talent}: responsive Vue / Nuxt / Quasar UI for a mobile-first hiring app and its mobile build. \textbf{Eastgate, Light Blue}: image crop, rotate and drag-and-drop editor.
+\end{itemize}
+
+\entry{FFW}{Hanoi, Vietnam}{Frontend Intern}{Oct 2019 -- Apr 2021}
+\begin{itemize}
+  \item Turned designs into responsive HTML / SCSS pages for client websites; learned code review and team workflow.
+\end{itemize}
+
+\section{Selected Projects}
+
+\project{Phonics Arcade}{github.com/Lvhau1529/phonics-game}{https://github.com/Lvhau1529/phonics-game}{2026}
+\context{Phonics games for kindergarteners plus a teacher dashboard. Designed and built alone, from database to deployment.}
+\begin{itemize}
+  \item Four apps: an installable, offline PWA with 6 lazily loaded games (React~19 + Phaser~3); a NestJS~11 + Prisma + PostgreSQL API; a React + Ant Design admin; an Astro landing page with no client JS.
+  \item A shared zod contracts package (published to GitHub Packages) keeps API, admin and game type-safe and in sync.
+  \item Google sign-in, leaderboards, permission matrix, xlsx / pdf reports; Postgres, API and Caddy run in Docker on one VPS with automated backups.
+\end{itemize}
+
+\project{TOEIC Class}{}{}{2026, in progress}
+\begin{itemize}
+  \item TOEIC practice platform where teachers assign tests and watch students live. pnpm monorepo: NestJS + Drizzle API on a VPS, two Next.js apps on Vercel, shared contracts and theme, Playwright E2E, decisions recorded as ADRs.
+\end{itemize}
+
+\project{This portfolio}{hau-le.vercel.app}{https://hau-le.vercel.app/en/}{2026}
+\begin{itemize}
+  \item Bilingual Astro site with pre-rendered HTML, full SEO (hreflang, JSON-LD, sitemap), light / dark themes, GSAP motion, a page-wide tech filter and a small canvas game.
+\end{itemize}
+
+\section{Technical Skills}
+\skill{Languages}{TypeScript, JavaScript (ES2015+), HTML5, CSS3 / SCSS, PHP, SQL, Dart, Rust (basic)}
+\skill{Frontend}{Vue 3, Vue 2, Nuxt, React 19, Next.js, Vite, TanStack Query, Tailwind CSS, Element Plus, Quasar, Ant Design, GSAP, PWA, Micro Frontends}
+\skill{Desktop \& Mobile}{Electron, Tauri 2, Flutter, Capacitor}
+\skill{Backend \& Data}{Node.js, NestJS, Laravel, Prisma, Drizzle, PostgreSQL, Redis, REST API design, zod}
+\skill{Testing \& DevOps}{Vitest, Playwright, Docker, Nginx, Jenkins, Vercel, Git}
+\skill{Ways of working}{Agile / Scrum, Jira, Figma, ADRs, AI-assisted development (Claude Code)}
+
+\section{Education}
+\entry{Vietnam National University of Agriculture}{Hanoi, Vietnam}{B.Eng. in Information Technology}{2017 -- 2023}
+\entry{T3H}{Hanoi, Vietnam}{ReactJS course}{Jul 2021 -- Nov 2021}
+
+\section{Additional}
+\skill{Languages}{Vietnamese (native), English (comfortable reading technical documentation)}
+\skill{Interests}{Running, trying out new tools}
+
+\end{document}

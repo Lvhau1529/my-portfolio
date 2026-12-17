@@ -1,0 +1,84 @@
+% Hậu Lê — CV Frontend Developer (tiếng Việt). Biên dịch: xelatex cv-vi.tex
+% Dòng nào có "% TODO" là chỗ nên thêm con số thật để gạch đầu dòng mạnh hơn.
+\documentclass{harvardcv}
+
+\begin{document}
+
+\cvheader{photo.jpg}{Hậu Lê}{Frontend Developer \sep Vue 3 · React · TypeScript \sep định hướng Full-stack}
+{Long Biên, Hà Nội \sep 0355 806 053 \sep \href{mailto:lvhau1529@gmail.com}{lvhau1529@gmail.com}}
+{\href{https://github.com/Lvhau1529}{github.com/Lvhau1529} \sep \href{https://hau-le.vercel.app/}{hau-le.vercel.app}}
+
+\section{Giới thiệu}
+Frontend Developer hơn 5 năm kinh nghiệm làm sản phẩm web, desktop và mobile bằng Vue~3, React và TypeScript; gần nhất là các sản phẩm y tế phục vụ chương trình của WHO và Gavi. Mạnh nhất ở việc chia frontend lớn thành module dễ bảo trì, làm app desktop chạy offline (Electron, Tauri) và các đợt chuyển đổi kiến trúc như Micro Frontend, Webpack~$\rightarrow$~Vite. Tôi cũng tự làm phần backend (NestJS, Laravel, PostgreSQL, Docker) và viết test cho phần mình làm bằng Vitest, Playwright.
+
+\section{Kinh nghiệm làm việc}
+
+\entry{GaneshAID}{Hà Nội}{Frontend Developer}{10/2024 -- Hiện tại}
+\context{Sản phẩm GaSuite, C2P, LMS cho Gavi, WHO và Bộ Y tế các quốc gia. Team 6 người.}
+\begin{itemize}
+  \item Chia frontend của GaSuite, C2P và LMS thành các module tính năng độc lập (React, Vue~3, Quasar, Vite); tính năng mới nằm gọn trong module của nó, sửa không ảnh hưởng phần còn lại.
+  \item Làm trọn phần lõi mạng xã hội và m-learning (newsfeed, chat, hồ sơ người dùng) từ giao diện tới tích hợp REST API; tự viết API CRUD bằng PHP khi cần để không phải chờ backend.
+  \item Làm app desktop chạy offline bằng React + Electron và Vue~3 + Tauri~2 (Rust): cơ sở dữ liệu cục bộ, lưu file trên máy, tự cập nhật, IPC có kiểu dữ liệu từ Rust sang TypeScript; tối ưu để chạy mượt trên máy cấu hình thấp. % TODO: số máy / số người dùng / thời gian khởi động
+  \item Làm module hồ sơ người dùng trên app Flutter, đồng bộ hành vi với bản web và desktop.
+  \item Mỗi ticket đi qua quy trình có kiểm soát: chốt tiêu chí nghiệm thu, code, typecheck + lint + Vitest, review độc lập, rồi test E2E bằng Playwright trên bản build; dùng AI agent (Claude Code) hỗ trợ từng bước.
+\end{itemize}
+
+\entry{Alphaway}{Hà Nội}{Frontend Developer}{06/2023 -- 09/2024}
+\context{Nền tảng quản lý quy trình nghiệp vụ (BPM) cho MIC, Tổng Công ty Bảo hiểm Quân đội. Team 14 người.}
+\begin{itemize}
+  \item Phát triển các micro-app Vue~3 và React chạy chung trong khung Micro Frontend của hệ thống.
+  \item Tham gia chuyển hệ thống sang Micro Frontend và đổi công cụ build từ Webpack sang Vite, rút ngắn rõ thời gian khởi động dev và build. % TODO: ví dụ "build từ 3 phút còn 40 giây"
+  \item Refactor thư viện component dùng chung giữa các micro-app và phát triển thêm tính năng cho luồng phê duyệt.
+\end{itemize}
+
+\entry{AgileTech}{Hà Nội}{Frontend Developer}{10/2021 -- 05/2023}
+\context{Công ty outsource. 6 dự án cho khách hàng mảng y tế, viễn thông, thương mại điện tử, tuyển dụng.}
+\begin{itemize}
+  \item \textbf{Vinmec, biểu mẫu bệnh án điện tử} (team 12): làm lại các biểu mẫu y tế bằng Vue~2 và xây bộ base component dùng chung giúp giao diện thống nhất, hết lặp lại cùng một lỗi ở nhiều form; vẽ một số luồng nghiệp vụ trên Figma.
+  \item \textbf{MobiFone, hệ thống ECM} (team 8): tùy biến hệ thống quản lý tài liệu trên nền Nextcloud (Vue~2, PHP); sửa lỗi, bảo trì, hỗ trợ triển khai.
+  \item \textbf{TreeDots, Advocate}: chat bằng Sendbird, luồng đặt hàng và mua chung. \textbf{Beehexa, Hexasync}: luồng xác thực, tích hợp Zalo OA.
+  \item \textbf{Job for Talent}: giao diện responsive bằng Vue / Nuxt / Quasar cho app tuyển dụng ưu tiên mobile và đóng gói bản mobile. \textbf{Eastgate, Light Blue}: công cụ chỉnh ảnh cắt, xoay, kéo thả.
+\end{itemize}
+
+\entry{FFW}{Hà Nội}{Thực tập sinh Frontend}{10/2019 -- 04/2021}
+\begin{itemize}
+  \item Cắt giao diện HTML / SCSS responsive từ bản thiết kế cho website khách hàng; học quy trình review code và làm việc nhóm.
+\end{itemize}
+
+\section{Dự án tiêu biểu}
+
+\project{Phonics Arcade}{github.com/Lvhau1529/phonics-game}{https://github.com/Lvhau1529/phonics-game}{2026}
+\context{Bộ game học phonics cho trẻ mầm non kèm trang quản lý cho giáo viên. Tự thiết kế và làm một mình, từ database tới deploy.}
+\begin{itemize}
+  \item Gồm 4 ứng dụng: PWA cài được, chơi offline, 6 game tải theo nhu cầu (React~19 + Phaser~3); API NestJS~11 + Prisma + PostgreSQL; trang admin React + Ant Design; landing page Astro không có JS phía client.
+  \item Gói contracts zod dùng chung (phát hành trên GitHub Packages) giữ API, admin và game luôn khớp kiểu dữ liệu.
+  \item Đăng nhập Google, bảng xếp hạng, ma trận phân quyền, xuất báo cáo xlsx / pdf; Postgres, API và Caddy chạy Docker trên một VPS, có backup tự động.
+\end{itemize}
+
+\project{TOEIC Class}{}{}{2026, đang làm}
+\begin{itemize}
+  \item Nền tảng luyện thi TOEIC, giáo viên giao đề và theo dõi học viên làm bài trực tiếp. Monorepo pnpm: API NestJS + Drizzle trên VPS, hai app Next.js trên Vercel, dùng chung contracts và theme, test E2E Playwright, ghi quyết định kỹ thuật bằng ADR.
+\end{itemize}
+
+\project{Portfolio cá nhân}{hau-le.vercel.app}{https://hau-le.vercel.app/}{2026}
+\begin{itemize}
+  \item Website Astro song ngữ, HTML dựng sẵn, SEO đầy đủ (hreflang, JSON-LD, sitemap), giao diện sáng / tối, chuyển động GSAP, bộ lọc công nghệ toàn trang và một mini-game canvas.
+\end{itemize}
+
+\section{Kỹ năng}
+\skill{Ngôn ngữ}{TypeScript, JavaScript (ES2015+), HTML5, CSS3 / SCSS, PHP, SQL, Dart, Rust (cơ bản)}
+\skill{Frontend}{Vue 3, Vue 2, Nuxt, React 19, Next.js, Vite, TanStack Query, Tailwind CSS, Element Plus, Quasar, Ant Design, GSAP, PWA, Micro Frontend}
+\skill{Desktop \& Mobile}{Electron, Tauri 2, Flutter, Capacitor}
+\skill{Backend \& Dữ liệu}{Node.js, NestJS, Laravel, Prisma, Drizzle, PostgreSQL, Redis, thiết kế REST API, zod}
+\skill{Kiểm thử \& DevOps}{Vitest, Playwright, Docker, Nginx, Jenkins, Vercel, Git}
+\skill{Cách làm việc}{Agile / Scrum, Jira, Figma, ADR, phát triển có AI hỗ trợ (Claude Code)}
+
+\section{Học vấn}
+\entry{Học viện Nông nghiệp Việt Nam}{Hà Nội}{Kỹ sư Công nghệ thông tin}{2017 -- 2023}
+\entry{T3H}{Hà Nội}{Khóa học ReactJS}{07/2021 -- 11/2021}
+
+\section{Thông tin thêm}
+\skill{Ngoại ngữ}{Tiếng Anh (đọc tốt tài liệu kỹ thuật)}
+\skill{Sở thích}{Chạy bộ, thử công cụ mới}
+
+\end{document}

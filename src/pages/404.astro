@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { ui } from '../data/ui';
+const t = ui.vi;
+---
+<Base lang="vi" title="404 · Hậu Lê" description={t.notFound} path="404" noindex>
+  <main id="main" class="nf wrap">
+    <Logo size={90} />
+    <p class="mono nf__code">fatal: 404 — ref not found</p>
+    <h1>{t.notFound}</h1>
+    <p class="nf__en">{ui.en.notFound}</p>
+    <div class="nf__cta"><a class="btn btn--solid" href="/">{t.home}</a><a class="btn" href="/en/">{ui.en.home}</a></div>
+  </main>
+</Base>
+<style>
+  .nf { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .nf h1 { font-size: clamp(2rem, 1rem + 4vw, 4rem); max-width: 20ch; }
+  .nf__code { color: var(--accent-ink); }
+  .nf__en { color: var(--muted); }
+  .nf__cta { display: flex; gap: 12px; flex-wrap: wrap; }
+</style>
